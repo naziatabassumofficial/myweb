@@ -329,3 +329,43 @@ contactForm.addEventListener("submit", function (event) {
     }
 
 });
+
+
+// Initialize EmailJS
+emailjs.init({
+    publicKey: "n0ok9sy8lTzEE6n74"
+});
+
+
+// Contact Form
+document.getElementById("contact-form").addEventListener("submit", function (e) {
+
+    e.preventDefault();
+
+    const form = this;
+    const formMessage = document.getElementById("form-message");
+
+    formMessage.textContent = "Sending message...";
+
+    emailjs.sendForm(
+        "service_tq9mig3",
+        "template_j7dtmdj",
+        form
+    )
+    .then(function () {
+
+        formMessage.textContent = "Message sent successfully!";
+
+        form.reset();
+
+    })
+    .catch(function (error) {
+
+        formMessage.textContent =
+            "Failed to send message. Please try again.";
+
+        console.error("EmailJS Error:", error);
+
+    });
+
+});
