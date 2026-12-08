@@ -1,4 +1,13 @@
 /* =========================
+   EMAILJS INITIALIZATION
+========================= */
+
+emailjs.init({
+    publicKey: "n0ok9sy8lTzEE6n74"
+});
+
+
+/* =========================
    MOBILE MENU
 ========================= */
 
@@ -161,7 +170,6 @@ const skillsSection =
 const progressBars =
     document.querySelectorAll(".progress-bar");
 
-
 let skillsAnimated = false;
 
 
@@ -205,134 +213,233 @@ window.addEventListener(
    CONTACT FORM + EMAILJS
 ========================= */
 
-const contactForm = document.getElementById("contact-form");
-
-contactForm.addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const subject = document.getElementById("subject").value.trim();
-    const message = document.getElementById("message").value.trim();
-
-    const nameError = document.getElementById("name-error");
-    const emailError = document.getElementById("email-error");
-    const subjectError = document.getElementById("subject-error");
-    const messageError = document.getElementById("message-error");
-    const formMessage = document.getElementById("form-message");
-
-    /* Clear previous messages */
-
-    nameError.textContent = "";
-    emailError.textContent = "";
-    subjectError.textContent = "";
-    messageError.textContent = "";
-    formMessage.textContent = "";
-
-    let valid = true;
+const contactForm =
+    document.getElementById("contact-form");
 
 
-    /* Name Validation */
+contactForm.addEventListener(
+    "submit",
+    function (event) {
 
-    if (name === "") {
-
-        nameError.textContent = "Please enter your name.";
-        valid = false;
-
-    }
+        event.preventDefault();
 
 
-    /* Email Validation */
+        /* =========================
+           GET FORM VALUES
+        ========================= */
 
-    const emailPattern =
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const name =
+            document.getElementById("name").value.trim();
 
-    if (email === "") {
+        const email =
+            document.getElementById("email").value.trim();
 
-        emailError.textContent = "Please enter your email.";
-        valid = false;
+        const subject =
+            document.getElementById("subject").value.trim();
 
-    } else if (!emailPattern.test(email)) {
-
-        emailError.textContent =
-            "Please enter a valid email.";
-
-        valid = false;
-
-    }
+        const message =
+            document.getElementById("message").value.trim();
 
 
-    /* Subject Validation */
+        /* =========================
+           GET ERROR ELEMENTS
+        ========================= */
 
-    if (subject === "") {
+        const nameError =
+            document.getElementById("name-error");
 
-        subjectError.textContent =
-            "Please enter a subject.";
+        const emailError =
+            document.getElementById("email-error");
 
-        valid = false;
+        const subjectError =
+            document.getElementById("subject-error");
 
-    }
+        const messageError =
+            document.getElementById("message-error");
 
-
-    /* Message Validation */
-
-    if (message === "") {
-
-        messageError.textContent =
-            "Please enter your message.";
-
-        valid = false;
-
-    }
+        const formMessage =
+            document.getElementById("form-message");
 
 
-    /* Stop if form is invalid */
+        /* =========================
+           CLEAR OLD ERRORS
+        ========================= */
 
-    if (!valid) {
-        return;
-    }
-
-
-    /* Show Sending Message */
-
-    formMessage.textContent =
-        "Sending message...";
-
-    formMessage.style.color =
-        "#b04de3";
+        nameError.textContent = "";
+        emailError.textContent = "";
+        subjectError.textContent = "";
+        messageError.textContent = "";
+        formMessage.textContent = "";
 
 
-    /* Send Email */
+        let valid = true;
 
-    emailjs.sendForm(
-        "service_tq9mig3",
-        "template_j7dtmdj",
-        contactForm
-    )
 
-    .then(function () {
+        /* =========================
+           NAME VALIDATION
+        ========================= */
+
+        if (name === "") {
+
+            nameError.textContent =
+                "Please enter your name.";
+
+            valid = false;
+
+        }
+
+
+        /* =========================
+           EMAIL VALIDATION
+        ========================= */
+
+        const emailPattern =
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+        if (email === "") {
+
+            emailError.textContent =
+                "Please enter your email.";
+
+            valid = false;
+
+        } else if (!emailPattern.test(email)) {
+
+            emailError.textContent =
+                "Please enter a valid email.";
+
+            valid = false;
+
+        }
+
+
+        /* =========================
+           SUBJECT VALIDATION
+        ========================= */
+
+        if (subject === "") {
+
+            subjectError.textContent =
+                "Please enter a subject.";
+
+            valid = false;
+
+        }
+
+
+        /* =========================
+           MESSAGE VALIDATION
+        ========================= */
+
+        if (message === "") {
+
+            messageError.textContent =
+                "Please enter your message.";
+
+            valid = false;
+
+        }
+
+
+        /* =========================
+           STOP IF INVALID
+        ========================= */
+
+        if (!valid) {
+
+            return;
+
+        }
+
+
+        /* =========================
+           SHOW SENDING MESSAGE
+        ========================= */
 
         formMessage.textContent =
-            "Message sent successfully!";
+            "Sending message...";
 
         formMessage.style.color =
-            "#27ae60";
+            "#b04de3";
 
-        contactForm.reset();
 
-    })
+        /* =========================
+           DISABLE BUTTON
+        ========================= */
 
-    .catch(function (error) {
+        const submitButton =
+            contactForm.querySelector(
+                ".submit-btn"
+            );
 
-        formMessage.textContent =
-            "Failed to send message. Please try again.";
+        submitButton.disabled = true;
 
-        formMessage.style.color =
-            "#e74c3c";
+        submitButton.style.opacity = "0.7";
 
-        console.error("EmailJS Error:", error);
 
-    });
+        /* =========================
+           SEND EMAIL WITH EMAILJS
+        ========================= */
 
-});
+        emailjs.sendForm(
+            "service_tq9mig3",
+            "template_j7dtmdj",
+            contactForm
+        )
+
+        .then(function () {
+
+            /* =========================
+               SUCCESS
+            ========================= */
+
+            formMessage.textContent =
+                "Message sent successfully!";
+
+            formMessage.style.color =
+                "#27ae60";
+
+
+            /* Clear form */
+
+            contactForm.reset();
+
+
+            /* Enable button */
+
+            submitButton.disabled = false;
+
+            submitButton.style.opacity = "1";
+
+        })
+
+        .catch(function (error) {
+
+            /* =========================
+               ERROR
+            ========================= */
+
+            console.error(
+                "EmailJS Error:",
+                error
+            );
+
+
+            formMessage.textContent =
+                "Failed to send message. Please try again.";
+
+            formMessage.style.color =
+                "#e74c3c";
+
+
+            /* Enable button */
+
+            submitButton.disabled = false;
+
+            submitButton.style.opacity = "1";
+
+        });
+
+    }
+);
