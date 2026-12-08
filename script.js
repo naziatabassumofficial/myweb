@@ -202,48 +202,27 @@ window.addEventListener(
 
 
 /* =========================
-   CONTACT FORM VALIDATION
+   CONTACT FORM + EMAILJS
 ========================= */
 
-const contactForm =
-    document.getElementById("contact-form");
-
+const contactForm = document.getElementById("contact-form");
 
 contactForm.addEventListener("submit", function (event) {
 
     event.preventDefault();
 
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const message = document.getElementById("message").value.trim();
 
-    const name =
-        document.getElementById("name").value.trim();
+    const nameError = document.getElementById("name-error");
+    const emailError = document.getElementById("email-error");
+    const subjectError = document.getElementById("subject-error");
+    const messageError = document.getElementById("message-error");
+    const formMessage = document.getElementById("form-message");
 
-    const email =
-        document.getElementById("email").value.trim();
-
-    const subject =
-        document.getElementById("subject").value.trim();
-
-    const message =
-        document.getElementById("message").value.trim();
-
-
-    const nameError =
-        document.getElementById("name-error");
-
-    const emailError =
-        document.getElementById("email-error");
-
-    const subjectError =
-        document.getElementById("subject-error");
-
-    const messageError =
-        document.getElementById("message-error");
-
-    const formMessage =
-        document.getElementById("form-message");
-
-
-    /* Clear errors */
+    /* Clear previous messages */
 
     nameError.textContent = "";
     emailError.textContent = "";
@@ -251,33 +230,27 @@ contactForm.addEventListener("submit", function (event) {
     messageError.textContent = "";
     formMessage.textContent = "";
 
-
     let valid = true;
 
 
-    /* Name */
+    /* Name Validation */
 
     if (name === "") {
 
-        nameError.textContent =
-            "Please enter your name.";
-
+        nameError.textContent = "Please enter your name.";
         valid = false;
 
     }
 
 
-    /* Email */
+    /* Email Validation */
 
     const emailPattern =
         /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-
     if (email === "") {
 
-        emailError.textContent =
-            "Please enter your email.";
-
+        emailError.textContent = "Please enter your email.";
         valid = false;
 
     } else if (!emailPattern.test(email)) {
@@ -290,7 +263,7 @@ contactForm.addEventListener("submit", function (event) {
     }
 
 
-    /* Subject */
+    /* Subject Validation */
 
     if (subject === "") {
 
@@ -302,7 +275,7 @@ contactForm.addEventListener("submit", function (event) {
     }
 
 
-    /* Message */
+    /* Message Validation */
 
     if (message === "") {
 
@@ -314,55 +287,49 @@ contactForm.addEventListener("submit", function (event) {
     }
 
 
-    /* Success */
+    /* Stop if form is invalid */
 
-    if (valid) {
+    if (!valid) {
+        return;
+    }
+
+
+    /* Show Sending Message */
+
+    formMessage.textContent =
+        "Sending message...";
+
+    formMessage.style.color =
+        "#b04de3";
+
+
+    /* Send Email */
+
+    emailjs.sendForm(
+        "service_tq9mig3",
+        "template_j7dtmdj",
+        contactForm
+    )
+
+    .then(function () {
 
         formMessage.textContent =
-            "Message submitted successfully!";
+            "Message sent successfully!";
 
         formMessage.style.color =
             "#27ae60";
 
         contactForm.reset();
 
-    }
-
-});
-
-
-// Initialize EmailJS
-emailjs.init({
-    publicKey: "n0ok9sy8lTzEE6n74"
-});
-
-
-// Contact Form
-document.getElementById("contact-form").addEventListener("submit", function (e) {
-
-    e.preventDefault();
-
-    const form = this;
-    const formMessage = document.getElementById("form-message");
-
-    formMessage.textContent = "Sending message...";
-
-    emailjs.sendForm(
-        "service_tq9mig3",
-        "template_j7dtmdj",
-        form
-    )
-    .then(function () {
-
-        formMessage.textContent = "Message sent successfully!";
-
-        form.reset();
-
     })
+
     .catch(function (error) {
 
         formMessage.textContent =
             "Failed to send message. Please try again.";
+
+        formMessage.style.color =
+            "#e74c3c";
 
         console.error("EmailJS Error:", error);
 
